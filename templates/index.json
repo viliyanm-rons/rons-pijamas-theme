@@ -14,6 +14,7 @@
       "blocks": {
         "slide_black_friday": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "enabled": true,
             "slide_type": "editorial",
