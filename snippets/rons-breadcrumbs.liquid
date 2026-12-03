@@ -4,7 +4,7 @@
   Rendered once from layout/theme.liquid, above every page's content, on every
   page except the homepage. Builds the trail from the page Shopify is rendering
   and prints a visible <nav> plus schema.org BreadcrumbList structured data
-  (the only BreadcrumbList on the site).
+  (the only BreadcrumbList on the site; none on 404 and search pages).
 
   Product pages: the category is the collection in the URL
   (/collections/<handle>/products/…); otherwise the first collection from the
@@ -110,16 +110,14 @@
       assign urls = urls | append: sep | append: request.path
 
     when 'policy'
-      assign label = page_title
-      for policy in shop.policies
-        if policy.url == request.path
-          assign label = policy.title
-          break
-        endif
-      endfor
-      capture label
-        render 'rons-l10n-label', label: label
-      endcapture
+      # Shopify's own Bulgarian policy names are unreliable, so use the theme's
+      # translation, found from the policy's address (/policies/privacy-policy).
+      assign policy_key = request.path | split: '/' | last | replace: '-', '_'
+      assign t_key = 'products.facets.labels.' | append: policy_key
+      assign label = t_key | t
+      if label contains 'translation missing' or label contains 'products.facets.labels'
+        assign label = page_title
+      endif
       assign names = names | append: sep | append: label
       assign urls = urls | append: sep | append: request.path
 
@@ -160,6 +158,8 @@
     </ol>
   </nav>
 
+  {%- comment -%} No structured data on pages Google should not index. {%- endcomment -%}
+  {%- unless request.page_type == '404' or request.page_type == 'search' -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -187,4 +187,5 @@
       ]
     }
   </script>
+  {%- endunless -%}
 {%- endif -%}

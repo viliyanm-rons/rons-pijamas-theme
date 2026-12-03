@@ -5524,12 +5524,17 @@ body .menu-drawer__menu .rons-campaign-nav--drawer .rons-campaign-nav__pill {
    On phones it stays on one line and the current page is cut with "…".
 ------------------------------------------------------------ */
 .rons-breadcrumbs {
+  box-sizing: border-box;
+  width: 100%;
+  align-self: stretch;
   padding-top: 1.2rem;
   padding-bottom: 0.4rem;
 }
 
 .rons-breadcrumbs__list {
   display: flex;
+  min-width: 0;
+  overflow: hidden;
   flex-wrap: nowrap;
   align-items: center;
   margin: 0;
