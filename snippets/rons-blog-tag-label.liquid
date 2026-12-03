@@ -1,4 +1,4 @@
-{% comment %}
+{%- comment -%}
   Ron's Pijamas – Bulgarian label for a blog tag.
 
   Blog tags are English slugs (they build the /blogs/<blog>/tagged/<tag> URLs),
@@ -16,7 +16,7 @@
 
   Usage:
   {%- capture tag_label -%}{%- render 'rons-blog-tag-label', tag: tag -%}{%- endcapture -%}
-{% endcomment %}
+{%- endcomment -%}
 
 {%- liquid
   assign rons_tag_slug = tag | handle
