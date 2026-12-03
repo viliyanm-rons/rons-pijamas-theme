@@ -77,7 +77,14 @@
       assign names = names | append: sep | append: blog.title
       assign urls = urls | append: sep | append: blog.url
       if current_tags.size > 0
-        assign tag_label = current_tags | join: ', '
+        capture tag_label
+          for tag in current_tags
+            render 'rons-blog-tag-label', tag: tag
+            unless forloop.last
+              echo ', '
+            endunless
+          endfor
+        endcapture
         assign names = names | append: sep | append: tag_label
         assign urls = urls | append: sep | append: request.path
       endif

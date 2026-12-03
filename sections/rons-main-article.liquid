@@ -85,7 +85,8 @@
     <header class="rons-article__header page-width">
       {%- if topic != blank -%}
         <p class="rons-eyebrow rons-article__topic">
-          <a href="{{ blog.url }}/tagged/{{ topic | handle }}">{{ topic | escape }}</a>
+          {%- capture topic_label -%}{%- render 'rons-blog-tag-label', tag: topic -%}{%- endcapture -%}
+          <a href="{{ blog.url }}/tagged/{{ topic | handle }}">{{ topic_label | escape }}</a>
         </p>
       {%- endif -%}
       <h1 class="rons-article__title">{{ article.title | escape }}</h1>
@@ -239,7 +240,12 @@
     "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
     "inLanguage": {{ request.locale.iso_code | json }},
     {%- if article.tags.size > 0 %}
-      "keywords": {{ article.tags | join: ', ' | json }},
+      {%- capture ld_keywords -%}
+        {%- for tag in article.tags -%}
+          {%- render 'rons-blog-tag-label', tag: tag -%}{%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+      {%- endcapture %}
+      "keywords": {{ ld_keywords | json }},
     {%- endif %}
     "wordCount": {{ ld_words }},
     "author": {

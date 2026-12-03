@@ -1,0 +1,32 @@
+{% comment %}
+  Ron's Pijamas – Bulgarian label for a blog tag.
+
+  Blog tags are English slugs (they build the /blogs/<blog>/tagged/<tag> URLs),
+  but customers see Bulgarian names. The names live in the locales under
+  blogs.rons_tags.<tag with "_" for "-">, e.g. seasonal-style → blogs.rons_tags.seasonal_style.
+
+  Tag without a translation:
+  - an English slug ("new-arrivals") is shown as "New arrivals";
+  - any other tag (e.g. an older Bulgarian one) is shown as it is.
+
+  Prints plain text: escape it where it is used.
+
+  Accepts:
+  - tag: {String} the article tag
+
+  Usage:
+  {%- capture tag_label -%}{%- render 'rons-blog-tag-label', tag: tag -%}{%- endcapture -%}
+{% endcomment %}
+
+{%- liquid
+  assign rons_tag_slug = tag | handle
+  assign rons_tag_key = 'blogs.rons_tags.' | append: rons_tag_slug | replace: '-', '_'
+  assign rons_tag_label = rons_tag_key | t
+  if rons_tag_label contains 'translation missing' or rons_tag_label contains 'blogs.rons_tags'
+    assign rons_tag_label = tag
+    if tag == rons_tag_slug
+      assign rons_tag_label = tag | replace: '-', ' ' | capitalize
+    endif
+  endif
+  echo rons_tag_label
+-%}

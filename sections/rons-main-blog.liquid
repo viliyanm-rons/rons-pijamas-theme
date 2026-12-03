@@ -95,7 +95,8 @@
                   aria-current="page"
                 {% endif %}
               >
-                {{- tag | escape -}}
+                {%- capture tag_label -%}{%- render 'rons-blog-tag-label', tag: tag -%}{%- endcapture -%}
+                {{- tag_label | escape -}}
               </a>
             </li>
           {%- endfor -%}

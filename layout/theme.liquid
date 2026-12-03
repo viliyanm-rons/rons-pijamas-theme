@@ -27,7 +27,13 @@
     -%}
     <title>
       {{ rons_page_title }}
-      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_tags -%}
+        {%- capture rons_tags_title -%}
+          {%- for tag in current_tags -%}
+            {%- render 'rons-blog-tag-label', tag: tag -%}{%- unless forloop.last %}, {% endunless -%}
+          {%- endfor -%}
+        {%- endcapture %} &ndash; {{ rons_tags_title | escape }}
+      {%- endif -%}
       {%- if current_page != 1 %} &ndash; {{ 'general.pagination.page' | t: number: current_page }}{% endif -%}
       {%- liquid
         # Ron's: no brand suffix when the title already names the brand (any spelling).

@@ -92,6 +92,12 @@
     "complementary_products": "Допълващи продукти"
   },
   "blogs": {
+    "rons_tags": {
+      "about_the_brand": "За марката",
+      "seasonal_style": "Сезонен стил",
+      "trends": "Тенденции",
+      "gift_ideas": "Подаръци"
+    },
     "article": {
       "blog": "Блог",
       "read_more_title": "Прочети още: {{ title }}",

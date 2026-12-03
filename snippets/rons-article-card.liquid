@@ -73,7 +73,8 @@
       <p class="rons-article-card__meta">
         {%- if show_topic -%}
           <a href="{{ blog_url }}/tagged/{{ topic | handle }}" class="rons-article-card__topic">
-            {{- topic | escape -}}
+            {%- capture topic_label -%}{%- render 'rons-blog-tag-label', tag: topic -%}{%- endcapture -%}
+            {{- topic_label | escape -}}
           </a>
         {%- endif -%}
         {%- if show_date -%}
