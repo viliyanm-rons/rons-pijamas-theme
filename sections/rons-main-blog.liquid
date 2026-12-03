@@ -7,7 +7,8 @@
   Layout: editorial hero (eyebrow, H1, subtitle, optional wide photo), tag
   filter built from the blog's real tags (hidden with fewer than two), one
   featured article (newest, first page, no tag filter), a 3/2/1 column grid
-  and crawlable pagination. Structured data: BreadcrumbList.
+  and crawlable pagination. The breadcrumbs and their BreadcrumbList come from
+  snippets/rons-breadcrumbs.liquid.
 
   The H1 is the hero heading; when it is empty the blog's title is used.
 {% endcomment %}
@@ -158,27 +159,6 @@
   </div>
 </div>
 
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": {{ section.settings.home_label | json }},
-        "item": {{ request.origin | append: routes.root_url | json }}
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": {{ blog.title | json }},
-        "item": {{ request.origin | append: blog.url | json }}
-      }
-    ]
-  }
-</script>
-
 {% schema %}
 {
   "name": "Блог – списък със статии",
@@ -320,12 +300,6 @@
     {
       "type": "header",
       "content": "Оформление"
-    },
-    {
-      "type": "text",
-      "id": "home_label",
-      "label": "„Начало“ в структурираните данни",
-      "default": "Начало"
     },
     {
       "type": "color_scheme",

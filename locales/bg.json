@@ -1,5 +1,16 @@
 {
   "general": {
+    "rons_breadcrumbs": {
+      "label": "Навигационна пътека",
+      "home": "Начало",
+      "products": "Продукти",
+      "collections": "Колекции",
+      "cart": "Количка",
+      "search": "Търсене",
+      "search_results": "Резултати за „{{ terms }}“",
+      "not_found": "Страницата не е намерена",
+      "account": "Профил"
+    },
     "password_page": {
       "login_form_heading": "Влез в магазина с парола:",
       "login_password_button": "Влез с парола",

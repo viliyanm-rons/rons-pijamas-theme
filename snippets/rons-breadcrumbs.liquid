@@ -1,0 +1,190 @@
+{% comment %}
+  Ron's Pijamas – sitewide breadcrumb navigation.
+
+  Rendered once from layout/theme.liquid, above every page's content, on every
+  page except the homepage. Builds the trail from the page Shopify is rendering
+  and prints a visible <nav> plus schema.org BreadcrumbList structured data
+  (the only BreadcrumbList on the site).
+
+  Product pages: the category is the collection in the URL
+  (/collections/<handle>/products/…); otherwise the first collection from the
+  theme setting "Категории за продуктите" that the product belongs to.
+
+  Theme settings (Настройки на темата → Навигационна пътека):
+  - rons_breadcrumbs_enable: show the breadcrumbs
+  - rons_breadcrumb_categories: collection handles in priority order, comma-separated
+
+  Labels: locales general.rons_breadcrumbs.*
+
+  Usage:
+  {% render 'rons-breadcrumbs' %}
+{% endcomment %}
+
+{%- liquid
+  if settings.rons_breadcrumbs_enable == false or request.page_type == 'index'
+    break
+  endif
+
+  assign sep = '|~|'
+  assign all_url = routes.all_products_collection_url
+  assign label_products = 'general.rons_breadcrumbs.products' | t
+  assign names = 'general.rons_breadcrumbs.home' | t
+  assign urls = routes.root_url
+
+  case request.page_type
+    when 'product'
+      assign names = names | append: sep | append: label_products
+      assign urls = urls | append: sep | append: all_url
+
+      assign category = null
+      if collection and collection.handle != 'all' and collection.handle != 'frontpage'
+        assign category = collection
+      else
+        assign category_handles = settings.rons_breadcrumb_categories | default: '' | split: ','
+        for handle in category_handles
+          assign wanted = handle | strip
+          if wanted == blank
+            continue
+          endif
+          assign match = product.collections | where: 'handle', wanted | first
+          if match
+            assign category = match
+            break
+          endif
+        endfor
+      endif
+      if category
+        assign names = names | append: sep | append: category.title
+        assign urls = urls | append: sep | append: category.url
+      endif
+      assign names = names | append: sep | append: product.title
+      assign urls = urls | append: sep | append: product.url
+
+    when 'collection'
+      assign names = names | append: sep | append: label_products
+      assign urls = urls | append: sep | append: all_url
+      if collection.handle != 'all'
+        assign names = names | append: sep | append: collection.title
+        assign urls = urls | append: sep | append: collection.url
+      endif
+
+    when 'list-collections'
+      assign label = 'general.rons_breadcrumbs.collections' | t
+      assign names = names | append: sep | append: label
+      assign urls = urls | append: sep | append: routes.collections_url
+
+    when 'blog'
+      assign names = names | append: sep | append: blog.title
+      assign urls = urls | append: sep | append: blog.url
+      if current_tags.size > 0
+        assign tag_label = current_tags | join: ', '
+        assign names = names | append: sep | append: tag_label
+        assign urls = urls | append: sep | append: request.path
+      endif
+
+    when 'article'
+      assign names = names | append: sep | append: blog.title | append: sep | append: article.title
+      assign urls = urls | append: sep | append: blog.url | append: sep | append: article.url
+
+    when 'page'
+      assign names = names | append: sep | append: page.title
+      assign urls = urls | append: sep | append: page.url
+
+    when 'cart'
+      assign label = 'general.rons_breadcrumbs.cart' | t
+      assign names = names | append: sep | append: label
+      assign urls = urls | append: sep | append: routes.cart_url
+
+    when 'search'
+      if search.performed and search.terms != blank
+        assign label = 'general.rons_breadcrumbs.search_results' | t: terms: search.terms
+      else
+        assign label = 'general.rons_breadcrumbs.search' | t
+      endif
+      assign names = names | append: sep | append: label
+      assign urls = urls | append: sep | append: request.path
+
+    when '404'
+      assign label = 'general.rons_breadcrumbs.not_found' | t
+      assign names = names | append: sep | append: label
+      assign urls = urls | append: sep | append: request.path
+
+    when 'policy'
+      assign label = page_title
+      for policy in shop.policies
+        if policy.url == request.path
+          assign label = policy.title
+          break
+        endif
+      endfor
+      capture label
+        render 'rons-l10n-label', label: label
+      endcapture
+      assign names = names | append: sep | append: label
+      assign urls = urls | append: sep | append: request.path
+
+    when 'customers/account', 'customers/addresses', 'customers/order', 'customers/login', 'customers/register', 'customers/activate_account', 'customers/reset_password'
+      assign label = 'general.rons_breadcrumbs.account' | t
+      assign names = names | append: sep | append: label
+      assign urls = urls | append: sep | append: routes.account_url
+      if request.page_type != 'customers/account'
+        assign names = names | append: sep | append: page_title
+        assign urls = urls | append: sep | append: request.path
+      endif
+
+    else
+      if page_title != blank
+        assign names = names | append: sep | append: page_title
+        assign urls = urls | append: sep | append: request.path
+      endif
+  endcase
+
+  assign name_list = names | split: sep
+  assign url_list = urls | split: sep
+-%}
+
+{%- if name_list.size > 1 -%}
+  <nav class="rons-breadcrumbs page-width" aria-label="{{ 'general.rons_breadcrumbs.label' | t | escape }}">
+    <ol class="rons-breadcrumbs__list" role="list">
+      {%- for name in name_list -%}
+        {%- assign crumb_name = name | strip | strip_html -%}
+        <li class="rons-breadcrumbs__item">
+          {%- if forloop.last -%}
+            <span class="rons-breadcrumbs__current" aria-current="page">{{ crumb_name | escape }}</span>
+          {%- else -%}
+            <a class="rons-breadcrumbs__link" href="{{ url_list[forloop.index0] }}">{{ crumb_name | escape }}</a>
+            <span class="rons-breadcrumbs__sep" aria-hidden="true">›</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </nav>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {%- for name in name_list -%}
+          {%- liquid
+            assign crumb_name = name | strip | strip_html
+            if forloop.last
+              assign crumb_url = canonical_url
+            else
+              assign crumb_url = url_list[forloop.index0]
+              unless crumb_url contains '://'
+                assign crumb_url = request.origin | append: crumb_url
+              endunless
+            endif
+          -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ crumb_name | json }},
+            "item": {{ crumb_url | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}

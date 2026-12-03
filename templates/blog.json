@@ -30,8 +30,7 @@
         "show_tags": true,
         "all_label": "Всички",
         "tags_label": "Теми",
-        "show_tag": true,
-        "home_label": "Начало"
+        "show_tag": true
       }
     }
   },

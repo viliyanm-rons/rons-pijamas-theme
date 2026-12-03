@@ -4111,34 +4111,6 @@ body .rons-article__header {
   text-align: center;
 }
 
-body .rons-article__crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 1rem;
-  margin: 0 0 2.4rem;
-  padding: 0;
-  list-style: none;
-  font-size: var(--rons-label-size);
-  letter-spacing: var(--rons-tracking-wide);
-  text-transform: uppercase;
-}
-
-body .rons-article__crumbs li + li::before {
-  content: '/';
-  margin-right: 1rem;
-  color: var(--rons-hairline);
-}
-
-body .rons-article__crumbs a {
-  color: var(--rons-muted);
-  text-decoration: none;
-}
-
-body .rons-article__crumbs a:hover {
-  color: rgb(var(--color-foreground));
-}
-
 body .rons-article__topic {
   margin: 0 0 1.6rem;
 }
@@ -5543,5 +5515,92 @@ body .menu-drawer__menu .rons-campaign-nav--drawer .rons-campaign-nav__pill {
   body .header__inline-menu .rons-campaign-nav__pill {
     padding: 0.6rem 1rem;
     font-size: 1.2rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   Breadcrumbs (snippets/rons-breadcrumbs.liquid) – every page except the homepage.
+   One quiet line under the header: muted links, the current page in full colour.
+   On phones it stays on one line and the current page is cut with "…".
+------------------------------------------------------------ */
+.rons-breadcrumbs {
+  padding-top: 1.2rem;
+  padding-bottom: 0.4rem;
+}
+
+.rons-breadcrumbs__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--rons-label-size);
+  line-height: 1.5;
+  letter-spacing: var(--rons-tracking-wide);
+  text-transform: uppercase;
+}
+
+.rons-breadcrumbs__item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.rons-breadcrumbs__item:last-child {
+  flex: 0 1 auto;
+}
+
+.rons-breadcrumbs__link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--rons-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rons-breadcrumbs__link:hover {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.rons-breadcrumbs__link:focus-visible {
+  outline: 0.1rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+.rons-breadcrumbs__sep {
+  margin-inline: 0.8rem;
+  color: rgba(var(--color-foreground), 0.4);
+}
+
+.rons-breadcrumbs__current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (min-width: 750px) {
+  .rons-breadcrumbs {
+    padding-top: 2rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .rons-breadcrumbs__list {
+    flex-wrap: wrap;
+  }
+
+  .rons-breadcrumbs__item,
+  .rons-breadcrumbs__item:last-child {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rons-breadcrumbs__link {
+    transition: none;
   }
 }

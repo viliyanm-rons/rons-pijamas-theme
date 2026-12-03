@@ -16,8 +16,9 @@
   - custom.related_collection (collection): used when no products are set.
 
   Related articles: up to three from the same blog that share a tag,
-  otherwise the newest ones. Structured data: BlogPosting and BreadcrumbList
-  (replaces Dawn's article structured data, so there is no duplicate).
+  otherwise the newest ones. Structured data: BlogPosting (replaces Dawn's
+  article structured data, so there is no duplicate). The breadcrumbs and their
+  BreadcrumbList come from snippets/rons-breadcrumbs.liquid.
 {% endcomment %}
 
 {%- liquid
@@ -82,12 +83,6 @@
 <article class="rons-article color-{{ section.settings.color_scheme }} gradient">
   <div class="section-{{ section.id }}-padding">
     <header class="rons-article__header page-width">
-      <nav class="rons-article__crumbs" aria-label="{{ section.settings.breadcrumb_label | escape }}">
-        <ol role="list">
-          <li><a href="{{ routes.root_url }}">{{ section.settings.home_label | escape }}</a></li>
-          <li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li>
-        </ol>
-      </nav>
       {%- if topic != blank -%}
         <p class="rons-eyebrow rons-article__topic">
           <a href="{{ blog.url }}/tagged/{{ topic | handle }}">{{ topic | escape }}</a>
@@ -265,32 +260,6 @@
     }
   }
 </script>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": {{ section.settings.home_label | json }},
-        "item": {{ request.origin | append: routes.root_url | json }}
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": {{ blog.title | json }},
-        "item": {{ request.origin | append: blog.url | json }}
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": {{ article.title | json }},
-        "item": {{ canonical_url | json }}
-      }
-    ]
-  }
-</script>
 
 {% schema %}
 {
@@ -392,18 +361,6 @@
       "id": "brand_name",
       "label": "Име на марката (автор и издател)",
       "default": "Ron’s Pijamas"
-    },
-    {
-      "type": "text",
-      "id": "home_label",
-      "label": "„Начало“",
-      "default": "Начало"
-    },
-    {
-      "type": "text",
-      "id": "breadcrumb_label",
-      "label": "Име на навигацията за екранни четци",
-      "default": "Навигация"
     },
     {
       "type": "header",
