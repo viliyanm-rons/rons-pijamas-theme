@@ -271,7 +271,7 @@
     "new_arrivals": {
       "type": "featured-collection",
       "settings": {
-        "collection": "актуални",
+        "collection": "aktualni",
         "products_to_show": 12,
         "title": "Нови предложения",
         "heading_size": "h1",
