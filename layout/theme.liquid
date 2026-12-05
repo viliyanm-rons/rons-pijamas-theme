@@ -384,7 +384,15 @@
       data-template="{{ template.name }}"
     >
       {%- render 'rons-breadcrumbs' -%}
-      {{ content_for_layout }}
+      {%- comment -%}
+        Ron's Pijamas: Shopify writes the policy heading itself and its title cannot be
+        edited or translated, so the refund policy heading is renamed here.
+      {%- endcomment -%}
+      {%- if request.page_type == 'policy' and request.path == '/policies/refund-policy' -%}
+        {{ content_for_layout | replace_first: '<h1>Правила за възстановяване на суми</h1>', '<h1>Политика за връщане и замяна</h1>' }}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif %}
     </main>
 
     {% sections 'footer-group' %}
