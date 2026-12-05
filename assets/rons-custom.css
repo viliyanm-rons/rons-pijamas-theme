@@ -5618,7 +5618,7 @@ body .menu-drawer__menu .rons-campaign-nav--drawer .rons-campaign-nav__pill {
      with dot separators, normally one or two lines. Separators that would
      start a line are clipped by .rons-benefits-wrap.
    - Cards below 750px, "list": one badge per line with icons.
-   - Product page: two-column grid with icons; dispatch and returns link to
+   - Product page: two-column grid with icons; processing and returns link to
      the store policies. */
 .rons-benefits {
   list-style: none;
@@ -5673,7 +5673,7 @@ body .product-card-wrapper .card-information > .rons-benefits-wrap {
     overflow: hidden;
   }
 
-  /* Compact: "Сатен · Връщане 14 дни" / "Изпращане до 24 ч.". Material and
+  /* Compact: "Сатен · Връщане 14 дни" / "Обработка до 24 ч.". Material and
      returns share the first line so most cards need only two lines. */
   .rons-benefits--m-compact {
     display: flex;

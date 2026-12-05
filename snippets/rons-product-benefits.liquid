@@ -1,6 +1,6 @@
 {% comment %}
-  Ron's Pijamas – compact purchase benefits (material, dispatch, gift packaging,
-  returns) for product cards and the product page.
+  Ron's Pijamas – compact purchase benefits (material, order processing, gift
+  packaging, returns) for product cards and the product page.
 
   Material comes from existing product data only, first match wins:
   1. Metafield custom.material („Материя“), written as it should appear,
@@ -15,7 +15,7 @@
 
   Cards carry a full and a short label for each badge. Below 750px the
   "compact" mobile layout shows the short labels as running text separated by
-  dots, ordered material · returns, then dispatch (and gift), so most cards
+  dots, ordered material · returns, then processing (and gift), so most cards
   need two lines; the "list" layout shows one badge per line with icons.
 
   Accepts:
@@ -92,11 +92,11 @@
     {%- endif -%}
     {%- if delivery != blank -%}
       <li class="rons-benefits__item rons-benefits__item--delivery">
-        {%- render 'rons-outline-icon', icon: 'truck' -%}
+        {%- render 'rons-outline-icon', icon: 'clock' -%}
         {%- if is_card -%}
           <span class="rons-benefits__text"><span class="rons-benefits__full">{{ delivery | escape }}</span><span class="rons-benefits__short">{{ delivery_short | escape }}</span></span>
         {%- elsif shop.shipping_policy.body != blank -%}
-          <a class="rons-benefits__text" href="{{ shop.shipping_policy.url }}" title="Условия за доставка">{{ delivery | escape }}</a>
+          <a class="rons-benefits__text" href="{{ shop.shipping_policy.url }}" title="Обработка и доставка">{{ delivery | escape }}</a>
         {%- else -%}
           <span class="rons-benefits__text">{{ delivery | escape }}</span>
         {%- endif -%}
