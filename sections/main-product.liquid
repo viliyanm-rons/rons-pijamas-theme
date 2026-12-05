@@ -483,6 +483,8 @@
                     variant: product.selected_or_first_available_variant,
                     section_id: section.id
                   -%}
+                {%- when 'rons_benefits' -%}
+                  {%- render 'rons-product-benefits', product: product, context: 'product', block: block -%}
                 {%- when 'rons_policies' -%}
                   {%- render 'rons-product-policies', block: block, section_id: section.id -%}
                 {%- when 'rons_gift_message' -%}
@@ -1305,6 +1307,17 @@
           "id": "text_sold_out",
           "label": "Sold-out text",
           "default": "Този вариант е изчерпан"
+        }
+      ]
+    },
+    {
+      "type": "rons_benefits",
+      "name": "Предимства",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Материя, изпращане, подаръчна опаковка и връщане. Текстовете се задават в Настройки на темата › Предимства на продуктите. Доставката и връщането водят към правилата на магазина."
         }
       ]
     },

@@ -5609,3 +5609,78 @@ body .menu-drawer__menu .rons-campaign-nav--drawer .rons-campaign-nav__pill {
     transition: none;
   }
 }
+
+/* Product benefits (snippets/rons-product-benefits.liquid): quiet icon-and-text
+   badges under the card price and under the product page price. Text in the
+   body font, muted foreground, thin outline icons, no fills or colours. Cards
+   use a two-column grid so the four badges sit in two tidy rows on every
+   width; the product page uses one wrapping row. */
+.rons-benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.8rem;
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: rgba(var(--color-foreground), 0.72);
+}
+
+.rons-benefits__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.rons-benefits__item svg {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.05rem;
+}
+
+.rons-benefits__item a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--color-foreground), 0.3);
+  text-underline-offset: 0.3rem;
+}
+
+.rons-benefits__item a:hover {
+  color: rgb(var(--color-foreground));
+  text-decoration-color: currentColor;
+}
+
+body .product-card-wrapper .card-information > .rons-benefits {
+  margin-top: 0.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .rons-benefits--card {
+    font-size: 1.25rem;
+    gap: 0.6rem 1.2rem;
+  }
+}
+
+.rons-benefits--product {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.35rem;
+  align-items: center;
+}
+
+.rons-benefits--product .rons-benefits__item {
+  align-items: center;
+}
+
+.rons-benefits--product .rons-benefits__item svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-top: 0;
+}

@@ -1,0 +1,105 @@
+{% comment %}
+  Ron's Pijamas – compact purchase benefits (material, dispatch, gift packaging,
+  returns) for product cards and the product page.
+
+  Material comes from existing product data only, first match wins:
+  1. Metafield custom.material (single line text), written as it should appear,
+     e.g. "Сатен", "100% памук", "Полиестер и еластан".
+  2. Product tags: Сатен, Памук, Кадифе, Вискоза.
+  3. The product title: "Сатенен…/Сатенена…", "Памучен…/Памучна…", "Кадифен…".
+  With no match the material badge is left out; it is never guessed.
+
+  The other texts come from Theme settings › Предимства на продуктите. An empty
+  text hides that badge. Keep them in line with Settings › Policies.
+
+  Accepts:
+  - product: {Object} the product
+  - context: {String} 'card' (default) or 'product'
+  - block: {Object} optional product page block (for the Theme Editor)
+
+  Usage:
+  {% render 'rons-product-benefits', product: card_product %}
+  {% render 'rons-product-benefits', product: product, context: 'product', block: block %}
+{% endcomment %}
+
+{%- liquid
+  assign context = context | default: 'card'
+
+  assign material = ''
+  if settings.rons_benefits_material
+    assign material = product.metafields.custom.material.value | strip
+    if material == blank
+      if product.tags contains 'Сатен'
+        assign material = 'Сатен'
+      elsif product.tags contains 'Памук'
+        assign material = 'Памук'
+      elsif product.tags contains 'Кадифе'
+        assign material = 'Кадифе'
+      elsif product.tags contains 'Вискоза'
+        assign material = 'Вискоза'
+      else
+        assign title_lc = product.title | downcase
+        if title_lc contains 'сатенен'
+          assign material = 'Сатен'
+        elsif title_lc contains 'памуч'
+          assign material = 'Памук'
+        elsif title_lc contains 'кадифен'
+          assign material = 'Кадифе'
+        endif
+      endif
+    endif
+  endif
+
+  assign delivery = settings.rons_benefits_delivery | strip
+  assign gift = settings.rons_benefits_gift | strip
+  assign returns = settings.rons_benefits_returns | strip
+
+  assign link_policies = false
+  if context == 'product'
+    assign link_policies = true
+  endif
+-%}
+
+{%- if material != blank or delivery != blank or gift != blank or returns != blank -%}
+  <ul
+    class="rons-benefits rons-benefits--{{ context }}"
+    role="list"
+    aria-label="Предимства"
+    {% if block %}
+      {{ block.shopify_attributes }}
+    {% endif %}
+  >
+    {%- if material != blank -%}
+      <li class="rons-benefits__item rons-benefits__item--material">
+        {%- render 'rons-outline-icon', icon: 'fabric' -%}
+        <span><span class="visually-hidden">Материя: </span>{{ material | escape }}</span>
+      </li>
+    {%- endif -%}
+    {%- if delivery != blank -%}
+      <li class="rons-benefits__item">
+        {%- render 'rons-outline-icon', icon: 'truck' -%}
+        {%- if link_policies and shop.shipping_policy.body != blank -%}
+          <a href="{{ shop.shipping_policy.url }}" title="Условия за доставка">{{ delivery | escape }}</a>
+        {%- else -%}
+          <span>{{ delivery | escape }}</span>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+    {%- if gift != blank -%}
+      <li class="rons-benefits__item">
+        {%- render 'rons-outline-icon', icon: 'gift' -%}
+        <span>{{ gift | escape }}</span>
+      </li>
+    {%- endif -%}
+    {%- if returns != blank -%}
+      <li class="rons-benefits__item">
+        {%- render 'rons-outline-icon', icon: 'return' -%}
+        {%- if link_policies and shop.refund_policy.body != blank -%}
+          <a href="{{ shop.refund_policy.url }}" title="Условия за връщане и замяна">{{ returns | escape }}</a>
+        {%- else -%}
+          <span>{{ returns | escape }}</span>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}

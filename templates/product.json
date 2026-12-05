@@ -128,12 +128,17 @@
             "property_name": "Подаръчно съобщение",
             "max_length": 200
           }
+        },
+        "benefits": {
+          "type": "rons_benefits",
+          "settings": {}
         }
       },
       "block_order": [
         "title",
         "rating",
         "price",
+        "benefits",
         "variant_picker",
         "stock",
         "size_guide",
