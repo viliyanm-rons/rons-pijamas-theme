@@ -7,6 +7,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%}
+      Ron's Pijamas: internal search results are never indexed. Covers every URL rendered by the
+      search template (/search, paging, sorting, filters, empty or no-result searches).
+      Shopify also sends "X-Robots-Tag: noindex, nofollow" on /search?q=… URLs.
+    {%- endcomment -%}
+    {%- if request.page_type == 'search' %}
+      <meta name="robots" content="noindex, follow">
+    {%- endif %}
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
