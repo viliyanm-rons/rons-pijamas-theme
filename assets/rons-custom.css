@@ -5673,12 +5673,13 @@ body .product-card-wrapper .card-information > .rons-benefits-wrap {
     overflow: hidden;
   }
 
-  /* Compact: "Сатен · Изпращане до 24 ч. · Връщане 14 дни" */
+  /* Compact: "Сатен · Връщане 14 дни" / "Изпращане до 24 ч.". Material and
+     returns share the first line so most cards need only two lines. */
   .rons-benefits--m-compact {
     display: flex;
     flex-wrap: wrap;
     gap: 0.15rem 0;
-    margin-left: -1.3rem;
+    margin-left: -1.1rem;
     font-size: 1.2rem;
     line-height: 1.45;
     letter-spacing: 0;
@@ -5689,10 +5690,22 @@ body .product-card-wrapper .card-information > .rons-benefits-wrap {
     white-space: nowrap;
   }
 
+  .rons-benefits--m-compact .rons-benefits__item--returns {
+    order: 1;
+  }
+
+  .rons-benefits--m-compact .rons-benefits__item--delivery {
+    order: 2;
+  }
+
+  .rons-benefits--m-compact .rons-benefits__item--gift {
+    order: 3;
+  }
+
   .rons-benefits--m-compact .rons-benefits__item::before {
     content: '·';
     display: inline-block;
-    width: 1.3rem;
+    width: 1.1rem;
     text-align: center;
     color: rgba(var(--color-foreground), 0.45);
   }

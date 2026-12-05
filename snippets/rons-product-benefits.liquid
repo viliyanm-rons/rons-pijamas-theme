@@ -14,8 +14,9 @@
   the texts in line with Settings › Policies.
 
   Cards carry a full and a short label for each badge. Below 750px the
-  "compact" mobile layout shows the short labels as one or two lines of text
-  separated by dots; the "list" layout shows one badge per line with icons.
+  "compact" mobile layout shows the short labels as running text separated by
+  dots, ordered material · returns, then dispatch (and gift), so most cards
+  need two lines; the "list" layout shows one badge per line with icons.
 
   Accepts:
   - product: {Object} the product
@@ -90,7 +91,7 @@
       </li>
     {%- endif -%}
     {%- if delivery != blank -%}
-      <li class="rons-benefits__item">
+      <li class="rons-benefits__item rons-benefits__item--delivery">
         {%- render 'rons-outline-icon', icon: 'truck' -%}
         {%- if is_card -%}
           <span class="rons-benefits__text"><span class="rons-benefits__full">{{ delivery | escape }}</span><span class="rons-benefits__short">{{ delivery_short | escape }}</span></span>
@@ -102,7 +103,7 @@
       </li>
     {%- endif -%}
     {%- if gift != blank -%}
-      <li class="rons-benefits__item">
+      <li class="rons-benefits__item rons-benefits__item--gift">
         {%- render 'rons-outline-icon', icon: 'gift' -%}
         {%- if is_card -%}
           <span class="rons-benefits__text"><span class="rons-benefits__full">{{ gift | escape }}</span><span class="rons-benefits__short">{{ gift_short | escape }}</span></span>
@@ -112,7 +113,7 @@
       </li>
     {%- endif -%}
     {%- if returns != blank -%}
-      <li class="rons-benefits__item">
+      <li class="rons-benefits__item rons-benefits__item--returns">
         {%- render 'rons-outline-icon', icon: 'return' -%}
         {%- if is_card -%}
           <span class="rons-benefits__text"><span class="rons-benefits__full">{{ returns | escape }}</span><span class="rons-benefits__short">{{ returns_short | escape }}</span></span>
