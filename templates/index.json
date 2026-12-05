@@ -107,7 +107,7 @@
           "type": "item",
           "settings": {
             "icon": "outline_clock",
-            "heading": "Изпращане до 24 часа",
+            "heading": "Обработка до 24 часа",
             "text": "Твоята поръчка, подготвена с внимание.",
             "link": "",
             "show": true

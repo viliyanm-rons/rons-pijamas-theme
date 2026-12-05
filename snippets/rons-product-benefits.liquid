@@ -8,6 +8,8 @@
   2. Product tags: Сатен, Памук, Кадифе, Вискоза.
   3. The product title: "Сатенен…/Сатенена…", "Памучен…/Памучна…", "Кадифен…".
   With no match the material badge is left out; it is never guessed.
+  Products listed in "Без материя за продуктите" (handles) never show it, for
+  fabrics that are not verified yet.
 
   The other texts come from Theme settings › Предимства на продуктите. An empty
   text hides that badge; gift packaging also has its own on/off switch. Keep
@@ -32,7 +34,12 @@
   assign context = context | default: 'card'
 
   assign material = ''
-  if settings.rons_benefits_material
+  assign material_hidden = false
+  assign material_exclude = settings.rons_benefits_material_exclude | remove: ' ' | split: ','
+  if material_exclude contains product.handle
+    assign material_hidden = true
+  endif
+  if settings.rons_benefits_material and material_hidden == false
     assign material = product.metafields.custom.material.value | strip
     if material == blank
       if product.tags contains 'Сатен'
