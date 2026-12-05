@@ -13,7 +13,7 @@
       Shopify also sends "X-Robots-Tag: noindex, nofollow" on /search?q=… URLs.
     {%- endcomment -%}
     {%- if request.page_type == 'search' %}
-      <meta name="robots" content="noindex, follow">
+      <meta name="robots" content="noindex">
     {%- endif %}
 
     {%- if settings.favicon != blank -%}
