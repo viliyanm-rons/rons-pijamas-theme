@@ -3,14 +3,19 @@
   returns) for product cards and the product page.
 
   Material comes from existing product data only, first match wins:
-  1. Metafield custom.material (single line text), written as it should appear,
-     e.g. "Сатен", "100% памук", "Полиестер и еластан".
+  1. Metafield custom.material („Материя“), written as it should appear,
+     e.g. "Сатен", "Памук", "Сатениран полиестер", "Полиестер и еластан".
   2. Product tags: Сатен, Памук, Кадифе, Вискоза.
   3. The product title: "Сатенен…/Сатенена…", "Памучен…/Памучна…", "Кадифен…".
   With no match the material badge is left out; it is never guessed.
 
   The other texts come from Theme settings › Предимства на продуктите. An empty
-  text hides that badge. Keep them in line with Settings › Policies.
+  text hides that badge; gift packaging also has its own on/off switch. Keep
+  the texts in line with Settings › Policies.
+
+  Cards carry a full and a short label for each badge. Below 750px the
+  "compact" mobile layout shows the short labels as one or two lines of text
+  separated by dots; the "list" layout shows one badge per line with icons.
 
   Accepts:
   - product: {Object} the product
@@ -51,18 +56,27 @@
   endif
 
   assign delivery = settings.rons_benefits_delivery | strip
-  assign gift = settings.rons_benefits_gift | strip
+  assign delivery_short = settings.rons_benefits_delivery_short | strip | default: delivery
   assign returns = settings.rons_benefits_returns | strip
-
-  assign link_policies = false
-  if context == 'product'
-    assign link_policies = true
+  assign returns_short = settings.rons_benefits_returns_short | strip | default: returns
+  assign gift = ''
+  assign gift_short = ''
+  if settings.rons_benefits_gift_enabled
+    assign gift = settings.rons_benefits_gift | strip
+    assign gift_short = settings.rons_benefits_gift_short | strip | default: gift
   endif
+
+  assign is_card = true
+  if context == 'product'
+    assign is_card = false
+  endif
+  assign mobile_layout = settings.rons_benefits_mobile_layout | default: 'compact'
 -%}
 
 {%- if material != blank or delivery != blank or gift != blank or returns != blank -%}
+  {%- if is_card %}<div class="rons-benefits-wrap">{% endif -%}
   <ul
-    class="rons-benefits rons-benefits--{{ context }}"
+    class="rons-benefits rons-benefits--{{ context }}{% if is_card %} rons-benefits--m-{{ mobile_layout }}{% endif %}"
     role="list"
     aria-label="Предимства"
     {% if block %}
@@ -72,34 +86,43 @@
     {%- if material != blank -%}
       <li class="rons-benefits__item rons-benefits__item--material">
         {%- render 'rons-outline-icon', icon: 'fabric' -%}
-        <span><span class="visually-hidden">Материя: </span>{{ material | escape }}</span>
+        <span class="rons-benefits__text"><span class="visually-hidden">Материя: </span>{{ material | escape }}</span>
       </li>
     {%- endif -%}
     {%- if delivery != blank -%}
       <li class="rons-benefits__item">
         {%- render 'rons-outline-icon', icon: 'truck' -%}
-        {%- if link_policies and shop.shipping_policy.body != blank -%}
-          <a href="{{ shop.shipping_policy.url }}" title="Условия за доставка">{{ delivery | escape }}</a>
+        {%- if is_card -%}
+          <span class="rons-benefits__text"><span class="rons-benefits__full">{{ delivery | escape }}</span><span class="rons-benefits__short">{{ delivery_short | escape }}</span></span>
+        {%- elsif shop.shipping_policy.body != blank -%}
+          <a class="rons-benefits__text" href="{{ shop.shipping_policy.url }}" title="Условия за доставка">{{ delivery | escape }}</a>
         {%- else -%}
-          <span>{{ delivery | escape }}</span>
+          <span class="rons-benefits__text">{{ delivery | escape }}</span>
         {%- endif -%}
       </li>
     {%- endif -%}
     {%- if gift != blank -%}
       <li class="rons-benefits__item">
         {%- render 'rons-outline-icon', icon: 'gift' -%}
-        <span>{{ gift | escape }}</span>
+        {%- if is_card -%}
+          <span class="rons-benefits__text"><span class="rons-benefits__full">{{ gift | escape }}</span><span class="rons-benefits__short">{{ gift_short | escape }}</span></span>
+        {%- else -%}
+          <span class="rons-benefits__text">{{ gift | escape }}</span>
+        {%- endif -%}
       </li>
     {%- endif -%}
     {%- if returns != blank -%}
       <li class="rons-benefits__item">
         {%- render 'rons-outline-icon', icon: 'return' -%}
-        {%- if link_policies and shop.refund_policy.body != blank -%}
-          <a href="{{ shop.refund_policy.url }}" title="Условия за връщане и замяна">{{ returns | escape }}</a>
+        {%- if is_card -%}
+          <span class="rons-benefits__text"><span class="rons-benefits__full">{{ returns | escape }}</span><span class="rons-benefits__short">{{ returns_short | escape }}</span></span>
+        {%- elsif shop.refund_policy.body != blank -%}
+          <a class="rons-benefits__text" href="{{ shop.refund_policy.url }}" title="Условия за връщане и замяна">{{ returns | escape }}</a>
         {%- else -%}
-          <span>{{ returns | escape }}</span>
+          <span class="rons-benefits__text">{{ returns | escape }}</span>
         {%- endif -%}
       </li>
     {%- endif -%}
   </ul>
+  {%- if is_card %}</div>{% endif -%}
 {%- endif -%}

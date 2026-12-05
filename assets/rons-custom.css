@@ -5610,12 +5610,16 @@ body .menu-drawer__menu .rons-campaign-nav--drawer .rons-campaign-nav__pill {
   }
 }
 
-/* Product benefits (snippets/rons-product-benefits.liquid): quiet icon-and-text
-   badges under the card price and under the product page price. Text in the
-   body font, muted foreground, thin outline icons, no fills or colours. Cards
-   use one badge per line on phones (two-column cards are too narrow for two
-   badges side by side at a readable size) and a two-column grid from 750px;
-   the product page uses a two-column grid. */
+/* Product benefits (snippets/rons-product-benefits.liquid): quiet badges
+   under the card price and under the product page price. Body font, muted
+   foreground, thin outline icons, no fills or colours.
+   - Cards from 750px: two-column grid with icons and full labels.
+   - Cards below 750px, "compact" (default): short labels as running text
+     with dot separators, normally one or two lines. Separators that would
+     start a line are clipped by .rons-benefits-wrap.
+   - Cards below 750px, "list": one badge per line with icons.
+   - Product page: two-column grid with icons; dispatch and returns link to
+     the store policies. */
 .rons-benefits {
   list-style: none;
   margin: 0;
@@ -5644,39 +5648,85 @@ body .menu-drawer__menu .rons-campaign-nav--drawer .rons-campaign-nav__pill {
   margin-top: -0.05rem;
 }
 
-.rons-benefits__item a {
+.rons-benefits__short {
+  display: none;
+}
+
+a.rons-benefits__text {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: rgba(var(--color-foreground), 0.3);
   text-underline-offset: 0.3rem;
 }
 
-.rons-benefits__item a:hover {
+a.rons-benefits__text:hover {
   color: rgb(var(--color-foreground));
   text-decoration-color: currentColor;
 }
 
-body .product-card-wrapper .card-information > .rons-benefits {
+body .product-card-wrapper .card-information > .rons-benefits-wrap {
   margin-top: 0.8rem;
 }
 
 @media screen and (max-width: 749px) {
-  .rons-benefits--card {
+  .rons-benefits-wrap {
+    overflow: hidden;
+  }
+
+  /* Compact: "Сатен · Изпращане до 24 ч. · Връщане 14 дни" */
+  .rons-benefits--m-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0;
+    margin-left: -1.3rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  .rons-benefits--m-compact .rons-benefits__item {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .rons-benefits--m-compact .rons-benefits__item::before {
+    content: '·';
+    display: inline-block;
+    width: 1.3rem;
+    text-align: center;
+    color: rgba(var(--color-foreground), 0.45);
+  }
+
+  .rons-benefits--m-compact svg,
+  .rons-benefits--m-compact .rons-benefits__full {
+    display: none;
+  }
+
+  .rons-benefits--m-compact .rons-benefits__short {
+    display: inline;
+  }
+
+  .rons-benefits--m-compact .rons-benefits__item--material {
+    color: rgba(var(--color-foreground), 0.9);
+  }
+
+  /* List: one badge per line with its icon. */
+  .rons-benefits--m-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
 
-  .rons-benefits--card .rons-benefits__item {
+  .rons-benefits--m-list .rons-benefits__item {
     align-items: center;
   }
 
-  .rons-benefits--card .rons-benefits__item > span {
+  .rons-benefits--m-list .rons-benefits__text {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .rons-benefits--card .rons-benefits__item svg {
+  .rons-benefits--m-list .rons-benefits__item svg {
     margin-top: 0;
   }
 }
