@@ -12,13 +12,18 @@
     "main": {
       "type": "rons-main-blog",
       "settings": {
-        "eyebrow": "The Journal",
-        "heading": "Красотата започва у дома",
+        "eyebrow": "Блогът за всяка жена",
+        "heading": "Пижами, нощници и домашно облекло – съвети и вдъхновение",
         "intro": "<p>Истории за женствеността, домашния стил, красивите ритуали и комфорта.</p>",
+        "hero_image": "shopify://shop_images/Imagen_categorias.jpg",
+        "show_tags": true,
+        "all_label": "Всички",
+        "tags_label": "Теми",
         "per_page": 13,
         "feature_first": true,
         "show_image": true,
         "image_ratio": "landscape",
+        "show_tag": true,
         "show_date": true,
         "show_excerpt": true,
         "read_more_label": "Прочети статията",
@@ -26,11 +31,7 @@
         "empty_button_label": "Разгледай продуктите",
         "color_scheme": "scheme-1",
         "padding_top": 48,
-        "padding_bottom": 64,
-        "show_tags": true,
-        "all_label": "Всички",
-        "tags_label": "Теми",
-        "show_tag": true
+        "padding_bottom": 64
       }
     }
   },
