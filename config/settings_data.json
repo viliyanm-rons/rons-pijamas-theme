@@ -9,6 +9,9 @@
  */
 {
   "current": {
+    "rons_benefits_gift_enabled": true,
+    "rons_benefits_gift": "Подаръчна опаковка",
+    "rons_benefits_gift_short": "Подаръчна кутия",
     "logo": "shopify://shop_images/98ddd95fd721b55a7b4c180beefeead2.png",
     "logo_width": 190,
     "type_header_font": "assistant_n4",
