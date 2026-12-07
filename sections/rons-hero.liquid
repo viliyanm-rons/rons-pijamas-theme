@@ -235,8 +235,11 @@
                     media="(max-width: 749px)"
                     srcset="
                       {{ image_mobile | image_url: width: 450 }} 450w,
+                      {{ image_mobile | image_url: width: 600 }} 600w,
                       {{ image_mobile | image_url: width: 750 }} 750w,
+                      {{ image_mobile | image_url: width: 900 }} 900w,
                       {{ image_mobile | image_url: width: 1100 }} 1100w,
+                      {{ image_mobile | image_url: width: 1200 }} 1200w,
                       {{ image_mobile | image_url: width: 1500 }} 1500w
                     "
                     sizes="100vw"
@@ -263,8 +266,11 @@
                     media="(max-width: 749px)"
                     srcset="
                       {{ image_mobile | image_url: width: 450 }} 450w,
+                      {{ image_mobile | image_url: width: 600 }} 600w,
                       {{ image_mobile | image_url: width: 750 }} 750w,
+                      {{ image_mobile | image_url: width: 900 }} 900w,
                       {{ image_mobile | image_url: width: 1100 }} 1100w,
+                      {{ image_mobile | image_url: width: 1200 }} 1200w,
                       {{ image_mobile | image_url: width: 1500 }} 1500w
                     "
                     sizes="100vw"
@@ -277,7 +283,7 @@
                   | image_url: width: 3000
                   | image_tag:
                     class: 'rons-hero__image',
-                    widths: '450, 750, 1100, 1500, 1920, 2400, 3000',
+                    widths: '450, 600, 750, 900, 1100, 1200, 1500, 1920, 2400, 3000',
                     sizes: '100vw',
                     loading: loading,
                     fetchpriority: fetch_priority,
