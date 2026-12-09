@@ -2,16 +2,6 @@
 {%- comment -%} The default (English) locale file holds the Bulgarian storefront text, so the page is marked lang="bg" for screen readers and hyphenation. {%- endcomment -%}
 <html class="js" lang="{% if request.locale.iso_code == 'en' %}bg{% else %}{{ request.locale.iso_code }}{% endif %}">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18604638103">
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18604638103');
-</script>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
