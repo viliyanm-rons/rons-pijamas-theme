@@ -1169,3 +1169,34 @@ if (!customElements.get('rons-hero-slider')) {
 
   customElements.define('rons-hero-slider', RonsHeroSlider);
 }
+
+/* ---------------------------------------------------------------------------
+ * Announcement countdown (snippets/rons-announcement-countdown.liquid)
+ * Counts down to the end time every second. When it reaches zero, the
+ * announcement is hidden; the section leaves it out on the next page load.
+ * ------------------------------------------------------------------------- */
+{
+  const timers = document.querySelectorAll('[data-rons-countdown]');
+  if (timers.length) {
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const now = Date.now() / 1000;
+      timers.forEach((timer) => {
+        const left = Math.max(0, Math.floor(Number(timer.dataset.ronsCountdown) - now));
+        if (left === 0) {
+          const holder = timer.closest('.announcement-bar__announcement, .announcement-bar') || timer;
+          holder.hidden = true;
+          return;
+        }
+        const d = Math.floor(left / 86400);
+        const text = `${d > 0 ? `${d}д ` : ''}${pad(Math.floor((left % 86400) / 3600))}:${pad(
+          Math.floor((left % 3600) / 60)
+        )}:${pad(left % 60)}`;
+        const value = timer.querySelector('[data-rons-countdown-value]');
+        if (value && value.textContent !== text) value.textContent = text;
+      });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+}

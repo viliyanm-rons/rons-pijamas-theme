@@ -14,6 +14,16 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "xmas": {
+          "type": "announcement",
+          "settings": {
+            "text": "🎄 -10% отстъпка с код",
+            "link": "shopify://collections/all",
+            "discount_code": "XMAS",
+            "countdown_end": "2026-12-25T23:59:00+02:00",
+            "countdown_label": "⏰ Остават"
+          }
+        },
         "announcement-1": {
           "type": "announcement",
           "settings": {
@@ -23,10 +33,11 @@
         }
       },
       "block_order": [
+        "xmas",
         "announcement-1"
       ],
       "settings": {
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
         "color_scheme": "scheme-3",
         "show_line_separator": false,

@@ -1,0 +1,38 @@
+{%- comment -%}
+  Ron's Pijamas: discount code and live countdown inside an announcement.
+  The countdown is filled in by assets/rons-custom.js. When the end time
+  passes, the script hides the announcement, and the section stops
+  rendering it on the next page load.
+
+  Accepts:
+  - block: the announcement block
+{%- endcomment -%}
+{%- liquid
+  assign rons_code = block.settings.discount_code | strip
+  assign rons_end = block.settings.countdown_end | strip
+-%}
+{%- if rons_code != blank -%}
+  <span class="rons-announcement__code">{{ rons_code | escape }}</span>
+{%- endif -%}
+{%- if rons_end != blank -%}
+  {%- liquid
+    assign rons_end_s = rons_end | date: '%s' | plus: 0
+    assign rons_left = rons_end_s | minus: rons_now_s
+    if rons_left < 0
+      assign rons_left = 0
+    endif
+    assign rons_d = rons_left | divided_by: 86400
+    assign rons_h = rons_left | modulo: 86400 | divided_by: 3600 | prepend: '0' | slice: -2, 2
+    assign rons_m = rons_left | modulo: 3600 | divided_by: 60 | prepend: '0' | slice: -2, 2
+    assign rons_s = rons_left | modulo: 60 | prepend: '0' | slice: -2, 2
+  -%}
+  <span class="rons-announcement__timer" data-rons-countdown="{{ rons_end_s }}">
+    {%- if block.settings.countdown_label != blank -%}
+      <span class="rons-announcement__timer-label">{{ block.settings.countdown_label | escape }}</span>
+    {%- endif -%}
+    <span class="rons-announcement__timer-value" data-rons-countdown-value>
+      {%- if rons_d > 0 -%}{{ rons_d }}д {% endif -%}
+      {{- rons_h }}:{{ rons_m }}:{{ rons_s -}}
+    </span>
+  </span>
+{%- endif -%}
