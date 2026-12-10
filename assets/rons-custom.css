@@ -123,6 +123,30 @@ body .announcement-bar__message {
   font-variant-numeric: lining-nums;
 }
 
+/* Discount code and countdown inside an announcement */
+body .rons-announcement__code {
+  display: inline-block;
+  margin: 0 0.2em;
+  padding: 0.15em 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+body .rons-announcement__timer {
+  display: inline-block;
+  margin-left: 0.6em;
+  white-space: nowrap;
+}
+
+body .rons-announcement__timer-value {
+  margin-left: 0.3em;
+  font-weight: 700;
+  /* Fixed-width digits so the timer doesn't shift every second */
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 body .header__menu-item {
   font-size: 1.6rem;
   font-weight: 600;

@@ -12,6 +12,17 @@
   if section.blocks.size > 0
     assign announcement_bar = true
   endif
+
+  # Ron's Pijamas: an announcement with a countdown stops showing once its end time has passed.
+  assign rons_now_s = 'now' | date: '%s' | plus: 0
+  assign rons_first_end = section.blocks.first.settings.countdown_end | strip
+  assign rons_first_expired = false
+  if rons_first_end != blank
+    assign rons_first_end_s = rons_first_end | date: '%s' | plus: 0
+    if rons_first_end_s <= rons_now_s
+      assign rons_first_expired = true
+    endif
+  endif
 -%}
 
 {% if social_icons %}
@@ -32,7 +43,7 @@
         aria-label="{{ 'sections.header.announcement' | t }}"
         {{ section.blocks.first.shopify_attributes }}
       >
-        {%- if section.blocks.first.settings.text != blank -%}
+        {%- if section.blocks.first.settings.text != blank and rons_first_expired == false -%}
           {%- if section.blocks.first.settings.link != blank -%}
             <a
               href="{{ section.blocks.first.settings.link }}"
@@ -41,6 +52,7 @@
           {%- endif -%}
           <p class="announcement-bar__message h5">
             <span>{{ section.blocks.first.settings.text | escape }}</span>
+            {%- render 'rons-announcement-countdown', block: section.blocks.first, rons_now_s: rons_now_s -%}
             {%- if section.blocks.first.settings.link != blank -%}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
             {%- endif -%}
@@ -78,6 +90,15 @@
             data-speed="{{ section.settings.change_slides_speed }}"
           >
             {%- for block in section.blocks -%}
+              {%- liquid
+                assign rons_end = block.settings.countdown_end | strip
+                if rons_end != blank
+                  assign rons_end_s = rons_end | date: '%s' | plus: 0
+                  if rons_end_s <= rons_now_s
+                    continue
+                  endif
+                endif
+              -%}
               <div
                 class="slideshow__slide slider__slide grid__item grid--1-col"
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
@@ -101,6 +122,7 @@
                     {%- endif -%}
                     <p class="announcement-bar__message h5">
                       <span>{{ block.settings.text | escape }}</span>
+                      {%- render 'rons-announcement-countdown', block: block, rons_now_s: rons_now_s -%}
                       {%- if block.settings.link != blank -%}
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
                       {%- endif -%}
@@ -244,6 +266,28 @@
           "type": "url",
           "id": "link",
           "label": "t:sections.announcement-bar.blocks.announcement.settings.link.label"
+        },
+        {
+          "type": "header",
+          "content": "Discount code and countdown"
+        },
+        {
+          "type": "text",
+          "id": "discount_code",
+          "label": "Discount code",
+          "info": "Shown highlighted after the text. Must match an active code in Discounts."
+        },
+        {
+          "type": "text",
+          "id": "countdown_end",
+          "label": "Countdown end",
+          "info": "Date and time with the Bulgarian offset, e.g. 2026-12-25T23:59:00+02:00. The announcement disappears after this time. Should match the discount's end date."
+        },
+        {
+          "type": "text",
+          "id": "countdown_label",
+          "label": "Countdown label",
+          "default": "⏰ Остават"
         }
       ]
     }
