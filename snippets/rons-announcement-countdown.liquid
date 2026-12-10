@@ -31,7 +31,7 @@
       <span class="rons-announcement__timer-label">{{ block.settings.countdown_label | escape }}</span>
     {%- endif -%}
     <span class="rons-announcement__timer-value" data-rons-countdown-value>
-      {%- if rons_d > 0 -%}{{ rons_d }}д {% endif -%}
+      {%- if rons_d == 1 -%}1 ден {% elsif rons_d > 1 -%}{{ rons_d }} дни {% endif -%}
       {{- rons_h }}:{{ rons_m }}:{{ rons_s -}}
     </span>
   </span>

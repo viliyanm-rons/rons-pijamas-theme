@@ -1189,7 +1189,7 @@ if (!customElements.get('rons-hero-slider')) {
           return;
         }
         const d = Math.floor(left / 86400);
-        const text = `${d > 0 ? `${d}д ` : ''}${pad(Math.floor((left % 86400) / 3600))}:${pad(
+        const text = `${d === 1 ? '1 ден ' : d > 1 ? `${d} дни ` : ''}${pad(Math.floor((left % 86400) / 3600))}:${pad(
           Math.floor((left % 3600) / 60)
         )}:${pad(left % 60)}`;
         const value = timer.querySelector('[data-rons-countdown-value]');
