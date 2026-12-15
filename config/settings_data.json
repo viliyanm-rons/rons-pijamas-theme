@@ -9,9 +9,6 @@
  */
 {
   "current": {
-    "rons_benefits_gift_enabled": true,
-    "rons_benefits_gift": "Подаръчна опаковка",
-    "rons_benefits_gift_short": "Подаръчна кутия",
     "logo": "shopify://shop_images/98ddd95fd721b55a7b4c180beefeead2.png",
     "logo_width": 190,
     "type_header_font": "assistant_n4",
@@ -152,6 +149,9 @@
     "rons_campaign_badge_enable": false,
     "rons_campaign_nav_enable": false,
     "rons_campaign_nav_link": "shopify://collections/pijama-friday",
+    "rons_benefits_gift_enabled": true,
+    "rons_benefits_gift": "Подаръчна опаковка",
+    "rons_benefits_gift_short": "Подаръчна кутия",
     "customer_account_menu": "customer-account-main-menu",
     "sections": {
       "main-password-header": {
@@ -175,6 +175,11 @@
         "settings": {
           "marketing_consent_text": ""
         }
+      },
+      "13768625480086291342": {
+        "type": "shopify://apps/forms/blocks/forms/8744a304-fcb1-4347-b211-bb6b4759a76a",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
