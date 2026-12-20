@@ -33,6 +33,27 @@
             "button_label": ""
           }
         },
+        "slide_buy3": {
+          "type": "slide",
+          "settings": {
+            "enabled": true,
+            "slide_type": "image",
+            "main_slide": false,
+            "image_side": "section",
+            "text_color": "section",
+            "image_desktop": "shopify://shop_images/rons-buy3-banner-desktop.jpg",
+            "image_mobile": "shopify://shop_images/rons-buy3-banner-mobile.jpg",
+            "image_crop": "none",
+            "image_alt": "Купи 2, третата на −50% до Коледа",
+            "link": "shopify://collections/all",
+            "image_fit": "contain",
+            "banner_background": "#ffffff",
+            "eyebrow": "",
+            "heading": "",
+            "text": "",
+            "button_label": ""
+          }
+        },
         "slide_black_friday": {
           "type": "slide",
           "disabled": true,
@@ -79,6 +100,7 @@
       },
       "block_order": [
         "slide_xmas",
+        "slide_buy3",
         "slide_black_friday",
         "slide_editorial"
       ],
