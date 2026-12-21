@@ -43,10 +43,13 @@
     if ratio == 0 or ratio == null
       assign ratio = 1
     endif
-    # Ron's Pijamas: campaign badge top left; the discount badge then moves bottom left.
+    # Ron's Pijamas: campaign and Christmas delivery badges stack top left;
+    # the discount badge then moves bottom left so they never overlap.
     capture rons_campaign_badge
       render 'rons-campaign-badge', product: card_product
+      render 'rons-xmas-delivery', product: card_product, context: 'card'
     endcapture
+    assign rons_campaign_badge = rons_campaign_badge | strip
     assign rons_badge_position = settings.badge_position
     if rons_campaign_badge != blank
       assign rons_badge_position = 'bottom left'

@@ -5778,7 +5778,7 @@ body .product-card-wrapper .card-information > .rons-benefits-wrap {
 .rons-benefits--product {
   grid-template-columns: repeat(2, minmax(0, max-content));
   gap: 0.9rem 2.4rem;
-  margin: 1.2rem 0 0.4rem;
+  margin: 1.4rem 0 1rem;
   font-size: 1.35rem;
   align-items: center;
 }
@@ -5791,4 +5791,74 @@ body .product-card-wrapper .card-information > .rons-benefits-wrap {
   width: 1.8rem;
   height: 1.8rem;
   margin-top: 0;
+}
+
+/* ------------------------------------------------------------------
+   Christmas delivery badge (Theme settings › Коледна доставка)
+   Burgundy badge top left on product card images (stacked under the
+   campaign badge when both show) and a message on the product page.
+   ------------------------------------------------------------------ */
+body .rons-xmas-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #78172b;
+  color: #ffffff;
+  border: 0.1rem solid #78172b;
+  border-radius: 0.2rem;
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Card: badges stack top left, never on top of each other. */
+body .product-card-wrapper .card__inner .card__badge.rons-card-campaign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: calc(100% - 2.4rem);
+}
+
+body .product-card-wrapper .card__inner .card__badge.rons-card-campaign .badge {
+  max-width: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  body .product-card-wrapper .card__inner .card__badge.rons-card-campaign {
+    gap: 0.4rem;
+    max-width: calc(100% - 1.2rem);
+  }
+
+  /* Two-column cards on phones: smaller text, wraps instead of overflowing. */
+  body .product-card-wrapper .badge.rons-xmas-badge {
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.4rem 0.6rem;
+    white-space: normal;
+  }
+}
+
+/* Product page message, under the price */
+body .rons-xmas-delivery {
+  margin: 1.4rem 0 1rem;
+}
+
+body .rons-xmas-badge--product {
+  font-size: 1.3rem;
+  padding: 0.7rem 1.2rem;
+}
+
+body .rons-xmas-delivery__note {
+  margin: 0.6rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+/* Hidden by assets/rons-custom.js once the deadline has passed. */
+html.rons-xmas-expired [data-rons-xmas-deadline] {
+  display: none !important;
 }

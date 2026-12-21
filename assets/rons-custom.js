@@ -1200,3 +1200,23 @@ if (!customElements.get('rons-hero-slider')) {
     setInterval(tick, 1000);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Christmas delivery badge (snippets/rons-xmas-delivery.liquid)
+ * Pages can be cached, so the badge also hides itself in the browser when the
+ * deadline (Unix time in data-rons-xmas-deadline) passes, including while the
+ * page stays open. Server rendering stops showing it after the deadline.
+ * ------------------------------------------------------------------------- */
+{
+  const el = document.querySelector('[data-rons-xmas-deadline]');
+  if (el) {
+    const end = Number(el.dataset.ronsXmasDeadline) * 1000;
+    const expire = () => document.documentElement.classList.add('rons-xmas-expired');
+    const left = end - Date.now();
+    if (!end || left <= 0) {
+      expire();
+    } else if (left < 2147483647) {
+      setTimeout(expire, left);
+    }
+  }
+}
