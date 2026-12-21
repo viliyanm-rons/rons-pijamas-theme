@@ -6,7 +6,8 @@
   - the badge is enabled,
   - a valid deadline is set ("YYYY-MM-DD HH:MM", Bulgarian time, Europe/Sofia),
   - the deadline has not passed yet,
-  - the product has the tag `christmas-delivery` and is in stock.
+  - the product is in stock and, unless "all products" is on,
+    has the tag `christmas-delivery`.
 
   Pages can be cached, so the element also carries the deadline (Unix time)
   and assets/rons-custom.js hides it as soon as the deadline passes.
@@ -23,7 +24,11 @@
 {%- liquid
   assign rons_xmas_show = false
   assign rons_xmas_deadline = settings.rons_xmas_deadline | strip
-  if settings.rons_xmas_enable and rons_xmas_deadline != blank and product != blank and product.available and product.tags contains 'christmas-delivery'
+  assign rons_xmas_eligible = settings.rons_xmas_all_products
+  if product.tags contains 'christmas-delivery'
+    assign rons_xmas_eligible = true
+  endif
+  if settings.rons_xmas_enable and rons_xmas_eligible and rons_xmas_deadline != blank and product != blank and product.available
     # Parse "YYYY-MM-DD HH:MM" (a "T" between date and time is also accepted).
     assign rons_xmas_parts = rons_xmas_deadline | replace: 'T', ' ' | split: ' '
     assign rons_xmas_date = rons_xmas_parts | first | split: '-'
