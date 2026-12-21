@@ -147,6 +147,7 @@
     "trust_badge_hide_adjacent": false,
     "rons_campaign_collection": "pijama-friday",
     "rons_campaign_badge_enable": false,
+    "rons_xmas_deadline": "2026-12-23 23:59",
     "rons_campaign_nav_enable": false,
     "rons_campaign_nav_link": "shopify://collections/pijama-friday",
     "rons_benefits_gift_enabled": true,
