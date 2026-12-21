@@ -1,0 +1,94 @@
+{%- comment -%}
+  Ron's Pijamas – Christmas delivery badge ("🎄 ЩЕ ПРИСТИГНЕ ЗА КОЛЕДА"),
+  controlled in Theme settings › Коледна доставка.
+
+  Shown only when ALL of these are true:
+  - the badge is enabled,
+  - a valid deadline is set ("YYYY-MM-DD HH:MM", Bulgarian time, Europe/Sofia),
+  - the deadline has not passed yet,
+  - the product has the tag `christmas-delivery` and is in stock.
+
+  Pages can be cached, so the element also carries the deadline (Unix time)
+  and assets/rons-custom.js hides it as soon as the deadline passes.
+
+  Accepts:
+  - product: {Object} required
+  - context: {String} 'card' (badge on the product image) or 'product' (product page message)
+
+  Usage:
+  {% render 'rons-xmas-delivery', product: card_product, context: 'card' %}
+  {% render 'rons-xmas-delivery', product: product, context: 'product' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign rons_xmas_show = false
+  assign rons_xmas_deadline = settings.rons_xmas_deadline | strip
+  if settings.rons_xmas_enable and rons_xmas_deadline != blank and product != blank and product.available and product.tags contains 'christmas-delivery'
+    # Parse "YYYY-MM-DD HH:MM" (a "T" between date and time is also accepted).
+    assign rons_xmas_parts = rons_xmas_deadline | replace: 'T', ' ' | split: ' '
+    assign rons_xmas_date = rons_xmas_parts | first | split: '-'
+    assign rons_xmas_time = rons_xmas_parts | last | split: ':'
+    if rons_xmas_parts.size == 2 and rons_xmas_date.size == 3 and rons_xmas_time.size >= 2
+      assign rons_xmas_y = rons_xmas_date[0] | plus: 0
+      assign rons_xmas_mo = rons_xmas_date[1] | plus: 0
+      assign rons_xmas_d = rons_xmas_date[2] | plus: 0
+      assign rons_xmas_h = rons_xmas_time[0] | plus: 0
+      assign rons_xmas_mi = rons_xmas_time[1] | plus: 0
+
+      if rons_xmas_y > 2000 and rons_xmas_mo >= 1 and rons_xmas_mo <= 12 and rons_xmas_d >= 1 and rons_xmas_d <= 31 and rons_xmas_h <= 23 and rons_xmas_mi <= 59
+        # Europe/Sofia: EET (+02:00), EEST (+03:00) from the last Sunday of March
+        # 03:00 to the last Sunday of October 04:00.
+        assign rons_xmas_offset = '+0200'
+        if rons_xmas_mo > 3 and rons_xmas_mo < 10
+          assign rons_xmas_offset = '+0300'
+        elsif rons_xmas_mo == 3
+          assign rons_xmas_dow = rons_xmas_y | append: '-03-31 12:00 +0000' | date: '%w' | plus: 0
+          assign rons_xmas_last_sun = 31 | minus: rons_xmas_dow
+          if rons_xmas_d > rons_xmas_last_sun or rons_xmas_d == rons_xmas_last_sun and rons_xmas_h >= 3
+            assign rons_xmas_offset = '+0300'
+          endif
+        elsif rons_xmas_mo == 10
+          assign rons_xmas_dow = rons_xmas_y | append: '-10-31 12:00 +0000' | date: '%w' | plus: 0
+          assign rons_xmas_last_sun = 31 | minus: rons_xmas_dow
+          if rons_xmas_d < rons_xmas_last_sun or rons_xmas_d == rons_xmas_last_sun and rons_xmas_h < 4
+            assign rons_xmas_offset = '+0300'
+          endif
+        endif
+
+        assign rons_xmas_mo_s = rons_xmas_mo | prepend: '0' | slice: -2, 2
+        assign rons_xmas_d_s = rons_xmas_d | prepend: '0' | slice: -2, 2
+        assign rons_xmas_h_s = rons_xmas_h | prepend: '0' | slice: -2, 2
+        assign rons_xmas_mi_s = rons_xmas_mi | prepend: '0' | slice: -2, 2
+        assign rons_xmas_iso = rons_xmas_y | append: '-' | append: rons_xmas_mo_s | append: '-' | append: rons_xmas_d_s | append: ' ' | append: rons_xmas_h_s | append: ':' | append: rons_xmas_mi_s | append: ':00 ' | append: rons_xmas_offset
+        assign rons_xmas_end = rons_xmas_iso | date: '%s' | plus: 0
+        assign rons_xmas_now = 'now' | date: '%s' | plus: 0
+        if rons_xmas_end > rons_xmas_now
+          assign rons_xmas_show = true
+        endif
+      endif
+    endif
+  endif
+
+  assign rons_xmas_label = settings.rons_xmas_label | strip | default: '🎄 ЩЕ ПРИСТИГНЕ ЗА КОЛЕДА'
+-%}
+
+{%- if rons_xmas_show -%}
+  {%- if context == 'product' -%}
+    {%- if settings.rons_xmas_product_enable -%}
+      {%- liquid
+        assign rons_xmas_when = rons_xmas_d_s | append: '.' | append: rons_xmas_mo_s | append: ' в ' | append: rons_xmas_h_s | append: ':' | append: rons_xmas_mi_s | append: ' ч.'
+        assign rons_xmas_note = settings.rons_xmas_product_note | strip | replace: '[срок]', rons_xmas_when
+      -%}
+      <div class="rons-xmas-delivery" data-rons-xmas-deadline="{{ rons_xmas_end }}">
+        <span class="rons-xmas-badge rons-xmas-badge--product">{{ rons_xmas_label | escape }}</span>
+        {%- if rons_xmas_note != blank -%}
+          <p class="rons-xmas-delivery__note">{{ rons_xmas_note | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <span class="badge rons-xmas-badge" data-rons-xmas-deadline="{{ rons_xmas_end }}">
+      {{- rons_xmas_label | escape -}}
+    </span>
+  {%- endif -%}
+{%- endif -%}
