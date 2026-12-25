@@ -138,6 +138,7 @@
     "rons_cart_trust_2": "Speedy и Еконт",
     "rons_cart_offer_enable": true,
     "rons_cart_offer_end": "2026-12-31 12:23",
+    "rons_cart_express_enable": false,
     "rons_cart_payment_icons": true,
     "rons_cart_upsell_collection": "",
     "rons_cart_upsell_count": 2,
