@@ -14,21 +14,42 @@
 
   Accepts:
   - product: {Object} required
-  - context: {String} 'card' (badge on the product image) or 'product' (product page message)
+  - context: {String} 'card' (badge on the product image), 'product' (product page message)
+    or 'cart' (line above the cart drawer checkout button; product not needed)
 
   Usage:
   {% render 'rons-xmas-delivery', product: card_product, context: 'card' %}
   {% render 'rons-xmas-delivery', product: product, context: 'product' %}
+  {% render 'rons-xmas-delivery', context: 'cart' %}
 {%- endcomment -%}
 
 {%- liquid
   assign rons_xmas_show = false
   assign rons_xmas_deadline = settings.rons_xmas_deadline | strip
   assign rons_xmas_eligible = settings.rons_xmas_all_products
-  if product.tags contains 'christmas-delivery'
-    assign rons_xmas_eligible = true
+  assign rons_xmas_in_stock = false
+  if context == 'cart'
+    # Cart: shown when the cart holds at least one eligible product.
+    if cart.item_count > 0
+      assign rons_xmas_in_stock = true
+      unless settings.rons_xmas_all_products
+        for item in cart.items
+          if item.product.tags contains 'christmas-delivery'
+            assign rons_xmas_eligible = true
+            break
+          endif
+        endfor
+      endunless
+    endif
+  else
+    if product != blank and product.available
+      assign rons_xmas_in_stock = true
+    endif
+    if product.tags contains 'christmas-delivery'
+      assign rons_xmas_eligible = true
+    endif
   endif
-  if settings.rons_xmas_enable and rons_xmas_eligible and rons_xmas_deadline != blank and product != blank and product.available
+  if settings.rons_xmas_enable and rons_xmas_eligible and rons_xmas_deadline != blank and rons_xmas_in_stock
     # Parse "YYYY-MM-DD HH:MM" (a "T" between date and time is also accepted).
     assign rons_xmas_parts = rons_xmas_deadline | replace: 'T', ' ' | split: ' '
     assign rons_xmas_date = rons_xmas_parts | first | split: '-'
@@ -78,7 +99,17 @@
 -%}
 
 {%- if rons_xmas_show -%}
-  {%- if context == 'product' -%}
+  {%- if context == 'cart' -%}
+    {%- if settings.rons_xmas_cart_enable -%}
+      {%- liquid
+        assign rons_xmas_when = rons_xmas_d_s | append: '.' | append: rons_xmas_mo_s | append: ' в ' | append: rons_xmas_h_s | append: ':' | append: rons_xmas_mi_s | append: ' ч.'
+        assign rons_xmas_note = settings.rons_xmas_cart_note | strip | replace: '[срок]', rons_xmas_when
+      -%}
+      {%- if rons_xmas_note != blank -%}
+        <p class="rons-xmas-cart" data-rons-xmas-deadline="{{ rons_xmas_end }}">{{ rons_xmas_note | escape }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  {%- elsif context == 'product' -%}
     {%- if settings.rons_xmas_product_enable -%}
       {%- liquid
         assign rons_xmas_when = rons_xmas_d_s | append: '.' | append: rons_xmas_mo_s | append: ' в ' | append: rons_xmas_h_s | append: ':' | append: rons_xmas_mi_s | append: ' ч.'

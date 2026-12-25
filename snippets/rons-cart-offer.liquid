@@ -1,0 +1,68 @@
+{% comment %}
+  Ron's Pijamas – "buy 2, the third is -50%" progress in the cart drawer.
+  Driven by Theme settings > Cart drawer extras. Rendered inside .drawer__inner,
+  so Dawn's cart drawer refresh re-renders it after every cart change.
+
+  The discount itself is an automatic Shopify discount; this only tells the
+  customer how many more items they need. It repeats every 3 items.
+  Hidden after the end date ("YYYY-MM-DD HH:MM", Bulgarian winter time, +02:00).
+
+  Usage:
+  {% render 'rons-cart-offer' %}
+{% endcomment %}
+
+{%- liquid
+  assign rons_offer_show = false
+  if settings.rons_cart_offer_enable and cart.item_count > 0
+    assign rons_offer_show = true
+    assign rons_offer_end = settings.rons_cart_offer_end | strip
+    if rons_offer_end != blank
+      assign rons_offer_end_s = rons_offer_end | replace: 'T', ' ' | append: ':00 +0200' | date: '%s' | plus: 0
+      assign rons_offer_now = 'now' | date: '%s' | plus: 0
+      if rons_offer_end_s > 0 and rons_offer_end_s <= rons_offer_now
+        assign rons_offer_show = false
+      endif
+    endif
+  endif
+
+  if rons_offer_show
+    assign rons_offer_count = 0
+    for item in cart.items
+      if settings.rons_cart_offer_collection == blank
+        assign rons_offer_count = rons_offer_count | plus: item.quantity
+      else
+        assign rons_offer_handles = item.product.collections | map: 'handle'
+        if rons_offer_handles contains settings.rons_cart_offer_collection.handle
+          assign rons_offer_count = rons_offer_count | plus: item.quantity
+        endif
+      endif
+    endfor
+    if rons_offer_count == 0
+      assign rons_offer_show = false
+    endif
+    assign rons_offer_rem = rons_offer_count | modulo: 3
+    assign rons_offer_need = 3 | minus: rons_offer_rem
+    assign rons_offer_progress = rons_offer_rem | times: 100 | divided_by: 3
+    if rons_offer_rem == 0
+      assign rons_offer_progress = 100
+      assign rons_offer_msg = settings.rons_cart_offer_done
+    elsif rons_offer_count > 3
+      assign rons_offer_msg = settings.rons_cart_offer_more
+    else
+      assign rons_offer_msg = settings.rons_cart_offer_need
+    endif
+  endif
+-%}
+
+{%- if rons_offer_show and rons_offer_msg != blank -%}
+  {%- capture rons_offer_n -%}<strong>{{ rons_offer_need }}</strong>{%- endcapture -%}
+  <div class="rons-cart-offer{% if rons_offer_rem == 0 %} rons-cart-offer--done{% endif %}" role="status">
+    <p class="rons-cart-offer__message">
+      <span class="svg-wrapper" aria-hidden="true">{{- 'icon-price-tag.svg' | inline_asset_content -}}</span>
+      <span>{{ rons_offer_msg | escape | replace: '[n]', rons_offer_n }}</span>
+    </p>
+    <div class="rons-cart-offer__track" aria-hidden="true">
+      <span class="rons-cart-offer__fill" style="--rons-progress: {{ rons_offer_progress }}%;"></span>
+    </div>
+  </div>
+{%- endif -%}

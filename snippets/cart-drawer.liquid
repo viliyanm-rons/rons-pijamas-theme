@@ -74,6 +74,7 @@
           </span>
         </button>
         {%- render 'rons-free-shipping-bar' -%}
+        {%- render 'rons-cart-offer' -%}
       </div>
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
@@ -234,11 +235,17 @@
                             role="list"
                             aria-label="{{ 'customer.order.discount' | t }}"
                           >
+                            {%- comment -%}
+                              Ron's Pijamas: only list discounts that lower this line, with the amount,
+                              so "buy 2" items no longer look discounted themselves.
+                            {%- endcomment -%}
                             {%- for discount in item.line_level_discount_allocations -%}
-                              <li class="discounts__discount">
-                                {{- 'icon-discount.svg' | inline_asset_content -}}
-                                {{ discount.discount_application.title }}
-                              </li>
+                              {%- if discount.amount > 0 -%}
+                                <li class="discounts__discount rons-line-discount">
+                                  {{- 'icon-discount.svg' | inline_asset_content -}}
+                                  <span>{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</span>
+                                </li>
+                              {%- endif -%}
                             {%- endfor -%}
                           </ul>
                         </td>
@@ -528,6 +535,8 @@
             {%- endif -%}
           </div>
 
+          {%- render 'rons-cart-savings' -%}
+
           <div class="totals" role="status">
             <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
@@ -572,6 +581,7 @@
               {%- endif -%}
             {%- endif -%}
           </small>
+          {%- render 'rons-xmas-delivery', context: 'cart' -%}
         </div>
 
         <!-- CTAs -->
@@ -589,6 +599,11 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          {%- if settings.rons_cart_express_enable and additional_checkout_buttons and cart != empty -%}
+            <div class="additional-checkout-buttons additional-checkout-buttons--vertical rons-cart-express">
+              {{ content_for_additional_checkout_buttons }}
+            </div>
+          {%- endif -%}
         </div>
 
         {%- render 'rons-cart-trust' -%}

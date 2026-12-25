@@ -5862,3 +5862,129 @@ body .rons-xmas-delivery__note {
 html.rons-xmas-expired [data-rons-xmas-deadline] {
   display: none !important;
 }
+
+/* ------------------------------------------------------------------
+   Cart drawer: "buy 2, third -50%" progress, savings, Christmas line,
+   express checkout and clearer line discounts.
+   ------------------------------------------------------------------ */
+body .rons-cart-offer {
+  flex: 0 0 100%;
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem 0.9rem;
+  background: #f4f2ee;
+}
+
+body .rons-cart-offer__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0 0 0.7rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+body .rons-cart-offer__message .svg-wrapper {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: #78172b;
+}
+
+body .rons-cart-offer__message strong {
+  font-weight: 600;
+}
+
+body .rons-cart-offer__track {
+  position: relative;
+  height: 0.4rem;
+  background: rgba(var(--color-foreground), 0.12);
+  overflow: hidden;
+}
+
+body .rons-cart-offer__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rons-progress, 0%);
+  background: #78172b;
+  transition: width 0.6s var(--rons-ease);
+}
+
+body .rons-cart-offer--done .rons-cart-offer__message {
+  color: #78172b;
+  font-weight: 600;
+}
+
+body .rons-line-discount {
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: #78172b;
+}
+
+body .rons-line-discount svg {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+body .rons-cart-savings {
+  margin: 0 0 0.2rem;
+  font-size: 1.3rem;
+  color: #78172b;
+  text-align: right;
+}
+
+body .rons-cart-savings strong {
+  font-weight: 600;
+}
+
+body .rons-xmas-cart {
+  margin: 0.8rem 0 0;
+  color: #78172b;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
+body cart-drawer .cart__ctas {
+  flex-wrap: wrap;
+}
+
+body .rons-cart-express {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 0.8rem;
+  --shopify-accelerated-checkout-button-block-size: 42px;
+  --shopify-accelerated-checkout-button-border-radius: 0px;
+}
+
+/* Keep at least part of the product list visible when the footer is tall;
+   the whole drawer scrolls instead of squeezing the items to nothing. */
+body cart-drawer .drawer__inner {
+  overflow-y: auto;
+}
+
+body cart-drawer cart-drawer-items:not(.is-empty) {
+  min-height: min(26rem, 36vh);
+}
+
+/* The checkout buttons stay in view while the drawer scrolls. */
+body cart-drawer .cart__ctas {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 1rem 0 1.2rem;
+  background: rgb(var(--color-background));
+}
+
+/* Payment and courier lines under the checkout button, one per row. */
+body cart-drawer .rons-cart-trust {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}

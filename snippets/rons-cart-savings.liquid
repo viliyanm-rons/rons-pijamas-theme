@@ -1,0 +1,26 @@
+{% comment %}
+  Ron's Pijamas – "You save" line above the cart total.
+  Adds up compare-at markdowns and the discounts Shopify already applied to
+  the cart, so it only ever shows real savings. Hidden when there are none.
+
+  Usage:
+  {% render 'rons-cart-savings' %}
+{% endcomment %}
+
+{%- if settings.rons_cart_savings_enable and cart.item_count > 0 -%}
+  {%- liquid
+    assign rons_saved = cart.total_discount
+    for item in cart.items
+      if item.variant.compare_at_price > item.original_price
+        assign rons_line_saved = item.variant.compare_at_price | minus: item.original_price | times: item.quantity
+        assign rons_saved = rons_saved | plus: rons_line_saved
+      endif
+    endfor
+  -%}
+  {%- if rons_saved > 0 -%}
+    {%- capture rons_saved_amount -%}<strong>{{ rons_saved | money }}</strong>{%- endcapture -%}
+    <p class="rons-cart-savings">
+      {{- settings.rons_cart_savings_label | default: 'Спестяваш [amount]' | escape | replace: '[amount]', rons_saved_amount -}}
+    </p>
+  {%- endif -%}
+{%- endif -%}

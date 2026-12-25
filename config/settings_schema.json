@@ -1519,6 +1519,73 @@
       },
       {
         "type": "header",
+        "content": "Купи 2, третата на −50%"
+      },
+      {
+        "type": "checkbox",
+        "id": "rons_cart_offer_enable",
+        "label": "Показвай напредъка към отстъпката",
+        "default": false,
+        "info": "Само докато автоматичната отстъпка в Discounts е активна."
+      },
+      {
+        "type": "text",
+        "id": "rons_cart_offer_end",
+        "label": "Скрий след (българско зимно време)",
+        "info": "Формат ГГГГ-ММ-ДД ЧЧ:ММ, напр. 2026-12-31 12:23. Празно = без край.",
+        "placeholder": "2026-12-31 12:23"
+      },
+      {
+        "type": "collection",
+        "id": "rons_cart_offer_collection",
+        "label": "Колекция, за която важи",
+        "info": "Празно = всички продукти в количката."
+      },
+      {
+        "type": "text",
+        "id": "rons_cart_offer_need",
+        "label": "Съобщение под 3 бр.",
+        "info": "[n] = колко още трябват.",
+        "default": "Добави още [n] и третата пижама е на −50%"
+      },
+      {
+        "type": "text",
+        "id": "rons_cart_offer_done",
+        "label": "Съобщение при отстъпка",
+        "default": "Третата пижама е на −50% – отстъпката е приложена"
+      },
+      {
+        "type": "text",
+        "id": "rons_cart_offer_more",
+        "label": "Съобщение над 3 бр.",
+        "info": "[n] = колко още трябват за следващата отстъпка.",
+        "default": "Добави още [n] за още една пижама на −50%"
+      },
+      {
+        "type": "header",
+        "content": "Спестявания и бързо плащане"
+      },
+      {
+        "type": "checkbox",
+        "id": "rons_cart_savings_enable",
+        "label": "Показвай „Спестяваш“ над общата сума",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "rons_cart_savings_label",
+        "label": "Текст за спестяване",
+        "info": "[amount] = спестената сума (намаления и отстъпки).",
+        "default": "Спестяваш [amount]"
+      },
+      {
+        "type": "checkbox",
+        "id": "rons_cart_express_enable",
+        "label": "Бутони за бързо плащане (Apple Pay, Google Pay, Shop Pay)",
+        "default": true
+      },
+      {
+        "type": "header",
         "content": "Reassurance"
       },
       {
@@ -1732,6 +1799,24 @@
         "label": "Пояснение под значката",
         "info": "[срок] се заменя с крайния срок, напр. 22.12 в 12:00 ч. Празно = само значката.",
         "default": "Поръчай до [срок] и пратката ще пристигне преди Коледа."
+      },
+      {
+        "type": "header",
+        "content": "Количка"
+      },
+      {
+        "type": "checkbox",
+        "id": "rons_xmas_cart_enable",
+        "label": "Показвай срока в количката",
+        "default": true,
+        "info": "Над бутона за плащане."
+      },
+      {
+        "type": "text",
+        "id": "rons_xmas_cart_note",
+        "label": "Текст в количката",
+        "info": "[срок] се заменя с датата и часа.",
+        "default": "🎄 Поръчай до [срок] и пратката ще пристигне за Коледа."
       }
     ]
   },
