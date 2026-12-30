@@ -1,10 +1,11 @@
 {% comment %}
-  Ron's Pijamas – "buy 2, the third is -50%" progress in the cart drawer.
+  Ron's Pijamas – "the second is -30% or the third is -50%" progress in the cart drawer.
   Driven by Theme settings > Cart drawer extras. Rendered inside .drawer__inner,
   so Dawn's cart drawer refresh re-renders it after every cart change.
 
-  The discount itself is an automatic Shopify discount; this only tells the
-  customer how many more items they need. It repeats every 3 items.
+  The discounts themselves are two automatic Shopify discounts (once per order):
+  with 2 items the cheaper one is -30%, with 3 or more the cheapest one is -50%.
+  This only tells the customer where they are: 1 item, 2 items, 3 or more.
   Hidden after the end date ("YYYY-MM-DD HH:MM", Bulgarian winter time, +02:00).
 
   Usage:
@@ -40,15 +41,16 @@
     if rons_offer_count == 0
       assign rons_offer_show = false
     endif
-    assign rons_offer_rem = rons_offer_count | modulo: 3
-    assign rons_offer_need = 3 | minus: rons_offer_rem
-    assign rons_offer_progress = rons_offer_rem | times: 100 | divided_by: 3
-    if rons_offer_rem == 0
+    assign rons_offer_need = 3 | minus: rons_offer_count
+    if rons_offer_count >= 3
+      assign rons_offer_need = 0
       assign rons_offer_progress = 100
       assign rons_offer_msg = settings.rons_cart_offer_done
-    elsif rons_offer_count > 3
+    elsif rons_offer_count == 2
+      assign rons_offer_progress = 66
       assign rons_offer_msg = settings.rons_cart_offer_more
     else
+      assign rons_offer_progress = 33
       assign rons_offer_msg = settings.rons_cart_offer_need
     endif
   endif
@@ -56,7 +58,7 @@
 
 {%- if rons_offer_show and rons_offer_msg != blank -%}
   {%- capture rons_offer_n -%}<strong>{{ rons_offer_need }}</strong>{%- endcapture -%}
-  <div class="rons-cart-offer{% if rons_offer_rem == 0 %} rons-cart-offer--done{% endif %}" role="status">
+  <div class="rons-cart-offer{% if rons_offer_need == 0 %} rons-cart-offer--done{% endif %}" role="status">
     <p class="rons-cart-offer__message">
       <span class="svg-wrapper" aria-hidden="true">{{- 'icon-price-tag.svg' | inline_asset_content -}}</span>
       <span>{{ rons_offer_msg | escape | replace: '[n]', rons_offer_n }}</span>
